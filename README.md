@@ -1,203 +1,124 @@
 <div align="center">
 
-# 🛡️ WinHardener
+<img src=".github/banner.svg" width="100%" alt="WinHardener: CIS Windows 11 auditing and remediation for air-gapped OT endpoints" />
 
-### Automated CIS Compliance & Hardening for Windows 11 — Built for Air-Gapped & OT Environments
+<img src="https://img.shields.io/badge/CIS_Benchmark-Windows_11_v5.0.0-0D1219?style=flat-square&labelColor=080B10" alt="CIS Windows 11 v5.0.0" />
+<img src="https://img.shields.io/badge/controls-57-0D1219?style=flat-square&labelColor=080B10" alt="57 controls" />
+<img src="https://img.shields.io/badge/python-3.10+-0D1219?style=flat-square&logo=python&logoColor=00FF9C&labelColor=080B10" alt="Python 3.10+" />
+<img src="https://img.shields.io/badge/flask-3.x-0D1219?style=flat-square&logo=flask&logoColor=00D9FF&labelColor=080B10" alt="Flask 3" />
+<img src="https://img.shields.io/badge/runtime-air--gapped-0D1219?style=flat-square&labelColor=080B10" alt="Air-gapped runtime" />
 
-<p>
-  <img src="https://img.shields.io/badge/CIS_Benchmark-v5.0.0-2ea44f?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Controls-57-blue?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Remediation-%3C10s-orange?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Air--Gapped-Yes-critical?style=for-the-badge" />
-</p>
+[Overview](#overview) · [Features](#features) · [Screenshots](#screenshots) · [Architecture](#architecture) · [Getting started](#getting-started) · [Coverage](#what-gets-audited) · [Roadmap](#roadmap)
 
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" />
-  <img src="https://img.shields.io/badge/Windows_11-0078D6?style=flat-square&logo=windows&logoColor=white" />
-</p>
-
-*Built during an OT Security & Industrial Networking internship at **Rockwell Automation***
-
-[Overview](#-overview) • [Features](#-features) • [Screenshots](#-screenshots) • [Architecture](#️-architecture) • [Getting Started](#-getting-started) • [Compliance Coverage](#-what-gets-audited) • [Roadmap](#️-roadmap)
+<sub>Built during an OT Security &amp; Industrial Networking internship at <b>Rockwell Automation</b></sub>
 
 </div>
 
-<br />
+## Overview
 
-## 📖 Overview
+Manually auditing a Windows endpoint against a CIS Benchmark is slow, repetitive and easy to get wrong. In **OT/ICS environments**, HMIs, historians and engineering workstations are often standalone and air-gapped, so the manual process doesn't scale at all.
 
-Manually auditing a Windows endpoint against a CIS Benchmark is slow, repetitive, and easy to get wrong — and in **OT/ICS environments**, where HMIs, historians, and engineering workstations are often standalone and air-gapped, that manual process doesn't scale at all.
+**WinHardener** is a self-contained Flask application. It scans a Windows 11 machine against **57 controls from the CIS Microsoft Windows 11 Stand-alone Benchmark v5.0.0**, shows a live compliance score, and remediates failing controls individually, per category or all at once (in under 10 seconds). It needs no internet connection, external services or CDNs at runtime, so it runs cleanly inside isolated industrial networks.
 
-**WinHardener** is a self-contained Flask application that scans a Windows 11 machine against **57 controls from the CIS Microsoft Windows 11 Stand-alone Benchmark v5.0.0**, shows a live compliance score, and remediates failing controls — individually or in bulk — in under 10 seconds. No internet connection, external services, or CDNs required at runtime, so it runs cleanly inside isolated industrial networks.
+## Features
 
-<br />
-
-## ✨ Features
-
-| | |
+| Capability | Details |
 |---|---|
-| 📊 **Live Compliance Score** | Real-time pass/fail/error breakdown across all 57 controls |
-| ⚡ **One-Click Remediation** | Apply All / Reset All per category, or act on a single control |
-| 🔐 **Role-Based Access** | Admin (full read/write) vs. Guest (read-only audit) |
-| 📄 **PDF Compliance Reports** | Exportable audit trail with CIS ID, required vs. current value, and pass/fail status |
-| 🧾 **Activity Logging** | Every policy change is timestamped and recorded to JSON |
-| 🔌 **Air-Gap Ready** | Zero external dependencies at runtime — safe for isolated OT/SCADA networks |
-| 🎯 **Benchmark-Traceable** | Every control maps to a specific CIS v5.0.0 recommendation ID |
+| **Live compliance score** | Pass / fail / error breakdown across all 57 controls |
+| **Remediation** | Apply or reset a single control, a whole category, or everything |
+| **Custom values** | Override the target value of a numeric control; it is stored locally and used by future scans |
+| **Role-based access** | Administrator (audit + remediation) vs. Guest (read-only audit and export) |
+| **PDF compliance reports** | Generated on demand with `fpdf2`: CIS ID, required vs. current value, status |
+| **Activity log** | Every policy change is timestamped and recorded to JSON, with a log viewer in the UI |
+| **Air-gap ready** | No CDN, telemetry or network calls at runtime |
+| **Benchmark-traceable** | Every control maps to its CIS v5.0.0 recommendation ID |
 
-<br />
+## Screenshots
 
-## 📸 Screenshots
+**Login: role-based access control**
 
-**Login — Role-Based Access Control**
-<br />
-<img src="https://github.com/Niranjan20061907/WinHardener/raw/main/docs/screenshots/login.PNG" width="700" alt="Login page with admin and guest roles" />
+<img src="docs/screenshots/login.PNG" width="760" alt="Login page with administrator and guest roles" />
 
-*Admins can apply and reset policies; guests get read-only audit and export access.*
+**Hardening dashboard:** live compliance score with per-category Apply / Reset and PDF export
 
-**System Hardening Dashboard**
-<br />
-<img src="https://github.com/Niranjan20061907/WinHardener/raw/main/docs/screenshots/dashboard.PNG" width="700" alt="Dashboard showing live compliance score" />
+<img src="docs/screenshots/dashboard.PNG" width="760" alt="Dashboard showing the live compliance score" />
 
-*Live compliance score across all 57 controls, with one-click Apply/Reset per category and PDF export.*
+**Compliance report (PDF export):** executive summary plus a control-by-control breakdown
 
-**Compliance Report (PDF Export)**
-<br />
-<img src="https://github.com/Niranjan20061907/WinHardener/raw/main/docs/screenshots/report.PNG" width="700" alt="Exported PDF compliance report" />
+<img src="docs/screenshots/report.PNG" width="760" alt="Exported PDF compliance report" />
 
-*Paginated audit report with an executive summary and a full control-by-control breakdown — built for tracking compliance progress and sharing with stakeholders.*
-
-<br />
-
-## 🏗️ Architecture
-
-```
-WinHardener/
-├── app.py                  # Flask application, routing, and access control
-├── policies.py             # CIS Benchmark schema, target values, and thresholds
-├── policy_executor.py      # Core engine — maps Python rules to Windows OS commands
-├── requirements.txt        # Python dependencies
-├── data/                   # Local storage for scan results and audit logs
-│   ├── activity_log.json
-│   └── custom_values.json
-├── static/                 # Frontend assets
-│   ├── style.css
-│   └── dashboard.js
-└── templates/              # HTML templates
-    ├── dashboard.html
-    ├── logs.html
-    └── login.html
-```
-
-**Under the hood:** policy state is read and written via `subprocess` calls to `secedit`, `reg.exe`, and `sc.exe`, with direct Windows Registry access through `winreg` — no third-party Windows automation libraries, keeping the tool dependency-free and safe to run on locked-down endpoints.
+## Architecture
 
 ![WinHardener architecture](docs/screenshots/architecture.svg)
 
-Policy definitions live in `policies.py` and are never hardcoded into the executor.
-Scan results in `data/` feed both the live dashboard and the PDF export — so exported
-reports always match what's shown on screen, generated on demand rather than cached.
+```text
+WinHardener/
+├── app.py               Flask app: routing, session auth, RBAC, scan / apply / reset, PDF export
+├── policies.py          CIS control definitions: IDs, target values, categories (never hardcoded in the executor)
+├── policy_executor.py   Engine: reads and applies policy through secedit, net accounts, reg, sc.exe
+├── requirements.txt     Flask, fpdf2
+├── static/              dashboard.js, style.css
+├── templates/           login, dashboard, policy_category, logs
+└── data/                created at runtime (git-ignored): scan_results.json, activity_log.json, custom_values.json
+```
 
+Policy state is read and written only through `subprocess` calls to built-in Windows tools: `secedit`, `net accounts`, `reg` and `sc.exe`. No third-party Windows automation libraries are used, which keeps the tool dependency-light and safe to run on locked-down endpoints. Scan results in `data/` feed both the dashboard and the PDF export, so a report always matches what the screen shows.
 
+## Getting started
 
-<br />
+**Prerequisites:** Windows 11, Python 3.10+, and an **elevated (Administrator)** terminal, which registry writes and policy application need.
 
-## 🚀 Getting Started
-
-### Prerequisites
-- Windows 11 (required — reads the Windows Registry and Local/Group Policy)
-- Python 3.10+
-- Administrator privileges (required for registry writes and policy application)
-
-### Installation
-
-```bash
-# 1. Clone the repository
+```powershell
 git clone https://github.com/Niranjan20061907/WinHardener.git
 cd WinHardener
-
-# 2. Install dependencies
 pip install -r requirements.txt
 
-# 3. Run the application (as Administrator)
+# optional but recommended: set your own session secret
+$env:SECRET_KEY = "<random-string>"
+
 python app.py
 ```
 
-### Access the Dashboard
+Open `http://127.0.0.1:5000`. Sign in as **admin** for audit and remediation, or choose **Continue as Guest** for a read-only audit.
 
-Open your browser and navigate to:
+> **Before using this outside a lab:** the admin account and its default password are defined in `app.py` (`USERS`). Change them, and set `SECRET_KEY`. The server binds to `127.0.0.1` only, with Flask debug mode enabled for development.
 
-```
-http://127.0.0.1:5000
-```
+## What gets audited
 
-Sign in as **admin** for full audit + remediation access, or **Continue as Guest** for read-only auditing.
-
-<br />
-
-## 🔍 What Gets Audited
-
-| Category | Controls | What It Checks |
+| Category | Controls | What it checks |
 |---|:---:|---|
-| **Password Policies** | 7 | Length, history, max/min age, complexity, reversible encryption |
-| **Account Lockout Policies** | 4 | Lockout threshold, duration, observation window, admin lockout |
-| **Local Policy** | 2 | User rights assignment (log on locally, back up files/directories) |
-| **System Services** | 44 | Startup state for 44 Windows services per CIS guidance |
+| **Password policy** | 7 | Length, history, max/min age, complexity, reversible encryption |
+| **Account lockout policy** | 4 | Lockout threshold, duration, observation window, admin lockout |
+| **Local policy** | 2 | User rights assignment (log on locally, back up files and directories) |
+| **System services** | 44 | Startup state of 44 Windows services per CIS guidance |
 | **Total** | **57** | |
 
-Each control resolves to one of three states:
+Each control resolves to **PASS** (meets the requirement), **FAIL** (doesn't meet it; remediation available) or **ERROR** (couldn't be read, e.g. permissions or OS edition mismatch).
 
-- ✅ **PASS** — meets the CIS requirement
-- ❌ **FAIL** — does not meet the requirement (remediation available)
-- ⚠️ **ERROR** — could not be read (permissions or OS edition mismatch)
-
-<br />
-
-## 🏭 Why This Matters for OT/ICS
+## Why this matters for OT/ICS
 
 Most Windows hardening tools assume an internet-connected, domain-joined machine. WinHardener is built for the opposite case:
 
-- **Air-gap compatible** — no internet, no cloud dependencies, no telemetry
-- **Standalone-endpoint focus** — targets HMI/SCADA workstations, historian nodes, and engineering stations
-- **Non-disruptive auditing** — guest mode scans without changing anything
-- **Operator-controlled remediation** — Apply/Reset actions are explicit and per-category, never automatic
+- **Air-gap compatible:** no internet, no cloud dependencies, no telemetry
+- **Standalone-endpoint focus:** HMI/SCADA workstations, historian nodes, engineering stations
+- **Non-disruptive auditing:** guest mode scans without changing anything
+- **Operator-controlled remediation:** Apply/Reset actions are explicit and never automatic
 
-<br />
+## Benchmark reference
 
-## 📋 Benchmark Reference
+Controls are implemented from the **CIS Microsoft Windows 11 Stand-alone Benchmark, Version 5.0.0** ([cisecurity.org](https://www.cisecurity.org)). Every control in `policies.py` carries its CIS recommendation ID (e.g. `1.1.1`, `2.3.1`) for traceability.
 
-This tool implements controls from the **CIS Microsoft Windows 11 Stand-alone Benchmark, Version 5.0.0** (Center for Internet Security — [cisecurity.org](https://www.cisecurity.org)). Every control in `policies.py` references its exact CIS recommendation ID (e.g. `1.1.1`, `2.3.1`) for full traceability.
+## Roadmap
 
-<br />
+- [ ] Audit Policy controls (Event Log, Windows audit settings)
+- [ ] SMBv1 / NetBIOS detection, a key OT attack surface (e.g. WannaCry-class exploits)
+- [ ] Scheduled scans with alerting
+- [ ] Scan history and compliance trend charts
 
-## 🗺️ Roadmap
+## Disclaimer
 
-- [ ] Audit Policy controls (Event Log, Windows Audit settings)
-- [ ] SMBv1 / NetBIOS detection — closes a key OT attack surface (e.g. WannaCry-class exploits)
-- [ ] Scheduled scans with email/webhook alerting
-- [ ] Scan history and compliance trend charting
-- [ ] Docker support for Windows Server deployments
+This tool modifies Windows Registry and Local/Group Policy settings. Always test in a non-production environment before applying it to operational systems. The author and Rockwell Automation are not responsible for system instability caused by applying CIS hardening controls to production OT endpoints.
 
-<br />
+---
 
-## 👤 Author
-
-**Niranjan Krishnarajarajan**
-B.Tech Computer Science, NIT Rourkela
-[LinkedIn](https://www.linkedin.com/in/niranjan-krishnarajarajan-768625332/) · [GitHub](https://github.com/Niranjan20061907)
-
-<br />
-
-## ⚖️ Disclaimer
-
-This tool modifies Windows Registry and Group/Local Policy settings. Always test in a non-production environment before applying to operational systems. The author and Rockwell Automation are not responsible for system instability resulting from applying CIS hardening controls to production OT endpoints.
-
-<br />
-
-<div align="center">
-
-*CIS Windows 11 Benchmark v5.0.0 · © 2026 Niranjan Krishnarajarajan*
-
-</div>
+<div align="center"><sub><code>01 // SECURITY ENGINEERING</code> · part of <a href="https://github.com/Niranjan20061907">Niranjan K's portfolio</a> · <a href="https://www.linkedin.com/in/niranjan-krishnarajarajan-768625332/">LinkedIn</a></sub></div>
